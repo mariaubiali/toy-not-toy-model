@@ -1,0 +1,114 @@
+absl-py==2.4.0
+appnope @ file:///home/conda/feedstock_root/build_artifacts/appnope_1733332318622/work
+arviz @ file:///opt/miniconda3/conda-bld/arviz_1765445038002/work
+asttokens @ file:///home/conda/feedstock_root/build_artifacts/asttokens_1763409923949/work
+astunparse==1.6.3
+attrs==26.1.0
+black @ file:///Users/ec2-user/croot/black_1770636104557/work
+Bottleneck @ file:///opt/miniconda3/conda-bld/bottleneck_1761937851559/work
+cachetools @ file:///opt/miniconda3/conda-bld/cachetools_1764867346551/work
+certifi==2026.4.22
+charset-normalizer==3.4.7
+click @ file:///opt/miniconda3/conda-bld/click_1764332241191/work
+cloudpickle @ file:///opt/miniconda3/conda-bld/cloudpickle_1764930390962/work
+comm @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_comm_1753453984/work
+cons @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_3a2dshzn6k/croot/cons_1689710787208/work
+contourpy @ file:///opt/miniconda3/conda-bld/contourpy_1763643921048/work
+cycler @ file:///Users/ec2-user/croot/cycler_1766067937020/work
+debugpy @ file:///Users/runner/miniforge3/conda-bld/bld/rattler-build_debugpy_1764921249/work
+decorator @ file:///home/conda/feedstock_root/build_artifacts/decorator_1740384970518/work
+dm-tree==0.1.10
+etuples @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_d0wkfhu87r/croot/etuples_1689713286668/work
+executing @ file:///home/conda/feedstock_root/build_artifacts/executing_1756729339227/work
+filelock @ file:///home/conda/feedstock_root/build_artifacts/filelock_1768022204021/work
+flatbuffers==25.12.19
+fonttools @ file:///opt/miniconda3/conda-bld/fonttools_1765445183405/work
+frozendict==2.4.7
+gast==0.7.0
+gmpy2 @ file:///Users/runner/miniforge3/conda-bld/gmpy2_1762946971328/work
+google-pasta==0.2.0
+grpcio==1.80.0
+h5netcdf @ file:///opt/miniconda3/conda-bld/h5netcdf_1763719564720/work
+h5py==3.14.0
+idna==3.13
+importlib_metadata @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_importlib-metadata_1747934053/work
+ipykernel @ file:///Users/runner/miniforge3/conda-bld/bld/rattler-build_ipykernel_1761567969/work
+ipython @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_ipython_1764766793/work
+ipython_pygments_lexers @ file:///home/conda/feedstock_root/build_artifacts/ipython_pygments_lexers_1737123620466/work
+ipywidgets @ file:///home/conda/feedstock_root/build_artifacts/ipywidgets_1762040433881/work
+jedi @ file:///home/conda/feedstock_root/build_artifacts/jedi_1733300866624/work
+Jinja2 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jinja2_1764517220/work
+joblib @ file:///Users/ec2-user/croot/joblib_1767868074826/work
+jupyter_client @ file:///home/conda/feedstock_root/build_artifacts/jupyter_client_1733440914442/work
+jupyter_core @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_core_1760643864/work
+jupyterlab_widgets @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyterlab_widgets_1762267481/work/python/jupyterlab_widgets
+keras==3.14.0
+kiwisolver @ file:///opt/miniconda3/conda-bld/kiwisolver_1764159426452/work
+libclang==18.1.1
+logical-unification @ file:///opt/miniconda3/conda-bld/logical-unification_1761911701394/work
+markdown-it-py @ file:///Users/ec2-user/croot/markdown-it-py_1767001621841/work
+MarkupSafe @ file:///Users/runner/miniforge3/conda-bld/markupsafe_1759055254345/work
+matplotlib==3.10.7
+matplotlib-inline @ file:///home/conda/feedstock_root/build_artifacts/matplotlib-inline_1761214490209/work
+mdurl @ file:///opt/miniconda3/conda-bld/mdurl_1758552166200/work
+miniKanren @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_55m1p3lf1q/croot/minikanren_1689759084358/work
+ml_dtypes==0.5.4
+mpi4py @ file:///Users/ec2-user/croot/mpi4py_1767706445425/work
+mpmath @ file:///home/conda/feedstock_root/build_artifacts/mpmath_1733302684489/work
+multipledispatch @ file:///opt/miniconda3/conda-bld/multipledispatch_1756978457267/work
+mypy-extensions @ file:///private/var/folders/k1/30mswbxs7r1g6zwn8y4fyt500000gp/T/abs_98zqpuwvro/croot/mypy_extensions_1695130957675/work
+namex==0.1.0
+nest_asyncio @ file:///home/conda/feedstock_root/build_artifacts/nest-asyncio_1733325553580/work
+networkx @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_networkx_1765215107/work
+numexpr @ file:///opt/miniconda3/conda-bld/numexpr_1762165519324/work
+numpy==1.26.4
+opt_einsum==3.4.0
+optree==0.19.0
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1745345660/work
+pandas @ file:///opt/miniconda3/conda-bld/pandas_1762332181524/work/dist/pandas-2.3.3-cp311-cp311-macosx_12_0_arm64.whl#sha256=202df5d53c23cfef62978a56a6ba62db241b6257dcda7ff087a13319aa75ac1f
+parso @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_parso_1755974222/work
+pathspec @ file:///Users/ec2-user/croot/pathspec_1770400079034/work
+pexpect @ file:///home/conda/feedstock_root/build_artifacts/pexpect_1733301927746/work
+pillow @ file:///opt/miniconda3/conda-bld/pillow_1762528235719/work
+platformdirs @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_platformdirs_1764950726/work
+prompt_toolkit @ file:///home/conda/feedstock_root/build_artifacts/prompt-toolkit_1756321756983/work
+protobuf==7.34.1
+psutil @ file:///Users/runner/miniforge3/conda-bld/bld/rattler-build_psutil_1762093036/work
+ptyprocess @ file:///home/conda/feedstock_root/build_artifacts/ptyprocess_1733302279685/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl#sha256=92c32ff62b5fd8cf325bec5ab90d7be3d2a8ca8c8a3813ff487a8d2002630d1f
+pure_eval @ file:///home/conda/feedstock_root/build_artifacts/pure_eval_1733569405015/work
+Pygments @ file:///home/conda/feedstock_root/build_artifacts/pygments_1750615794071/work
+pymc @ file:///opt/miniconda3/conda-bld/pymc_1764078808153/work
+pyparsing @ file:///opt/miniconda3/conda-bld/pyparsing_1763973786267/work
+pytensor @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_9d9bvlx6vb/croot/pytensor_1753355180667/work
+python-dateutil @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_python-dateutil_1751104122/work
+pytokens @ file:///opt/miniconda3/conda-bld/pytokens_1764151718214/work
+pytz @ file:///private/var/folders/k1/30mswbxs7r1g6zwn8y4fyt500000gp/T/abs_3bjczh6it0/croot/pytz_1752135865541/work
+PyYAML @ file:///opt/miniconda3/conda-bld/pyyaml_1763465492937/work
+pyzmq @ file:///Users/runner/miniforge3/conda-bld/bld/rattler-build_pyzmq_1757387159/work
+requests==2.33.1
+rich @ file:///opt/miniconda3/conda-bld/rich_1760375481681/work
+scikit-learn @ file:///Users/runner/miniforge3/conda-bld/scikit-learn_1695282902774/work
+scipy @ file:///opt/miniconda3/conda-bld/scipy_1762194749537/work/dist/scipy-1.16.3-cp311-cp311-macosx_12_0_arm64.whl#sha256=41d45d75f1d72e7a757f80e074035f65ef5c4be37f708d353776f16dbc3ffcec
+seaborn @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_74n8m1zz4r/croot/seaborn_1749110344248/work
+six @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_six_1753199211/work
+stack_data @ file:///home/conda/feedstock_root/build_artifacts/stack_data_1733569443808/work
+sympy @ file:///home/conda/feedstock_root/build_artifacts/sympy_1745946051654/work
+tensorflow==2.21.0
+tensorflow-macos==2.15.1
+termcolor==3.3.0
+tf2jax==0.3.6
+threadpoolctl @ file:///opt/miniconda3/conda-bld/threadpoolctl_1764361580622/work
+toolz @ file:///opt/miniconda3/conda-bld/toolz_1764677592367/work
+torch==2.5.1
+tornado @ file:///Users/runner/miniforge3/conda-bld/tornado_1762506889514/work
+tqdm @ file:///opt/miniconda3/conda-bld/tqdm_1762863351517/work
+traitlets @ file:///home/conda/feedstock_root/build_artifacts/traitlets_1733367359838/work
+typing_extensions @ file:///private/var/folders/k1/30mswbxs7r1g6zwn8y4fyt500000gp/T/abs_dffmcwqo6o/croot/typing_extensions_1756281471323/work
+tzdata @ file:///croot/python-tzdata_1746123641790/work
+urllib3==2.6.3
+wcwidth @ file:///home/conda/feedstock_root/build_artifacts/wcwidth_1758622279606/work
+widgetsnbextension @ file:///home/conda/feedstock_root/build_artifacts/widgetsnbextension_1762040310212/work
+wrapt==2.1.2
+xarray @ file:///Users/ec2-user/croot/xarray_1767954814022/work
+xarray-einstats @ file:///opt/miniconda3/conda-bld/xarray-einstats_1760089089374/work
+zipp @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_zipp_1764460141/work
