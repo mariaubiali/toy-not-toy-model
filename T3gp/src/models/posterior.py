@@ -105,13 +105,16 @@ def posterior_fstar(
 
     if kernel == "gibbs":
         K0_xx = Kxy_gibbs_numpy(
-            X_train, X_train, alpha_kernel, l0, sigma2, delta=delta, x_floor=x_floor
+            X_train, X_train, alpha_kernel, l0, sigma2, delta=delta, x_floor=x_floor,
+            x_phys=x_train_phys, y_phys=x_train_phys,
         )
         K0_sx = Kxy_gibbs_numpy(
-            X_star, X_train, alpha_kernel, l0, sigma2, delta=delta, x_floor=x_floor
+            X_star, X_train, alpha_kernel, l0, sigma2, delta=delta, x_floor=x_floor,
+            x_phys=x_star_phys, y_phys=x_train_phys,
         )
         K0_ss = Kxy_gibbs_numpy(
-            X_star, X_star, alpha_kernel, l0, sigma2, delta=delta, x_floor=x_floor
+            X_star, X_star, alpha_kernel, l0, sigma2, delta=delta, x_floor=x_floor,
+            x_phys=x_star_phys, y_phys=x_star_phys,
         )
     elif kernel == "rbf":
         K0_xx = Kxy_rbf_numpy(

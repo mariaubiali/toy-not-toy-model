@@ -1,5 +1,6 @@
 from __future__ import annotations
 from typing import Any, Dict, List
+import math
 
 import torch
 import torch.nn as nn
@@ -17,8 +18,49 @@ class BaseFModel(nn.Module):
     def forward(self, x: torch.Tensor) -> Dict[str, torch.Tensor]:
         raise NotImplementedError
 
+    def configure_exponents(self, cfg: dict) -> None:
+        """Configure NN exponent constraints before optimisation or NTK evaluation.
 
-class MLPFModel(nn.Module):
+        Set nn.exponent_bounds: false for scans outside the default ranges.
+        Set nn.train_exponents: false to keep the initial exponents fixed.
+        """
+        bounds = cfg.get("exponent_bounds", {})
+        if bounds is not False and not isinstance(bounds, dict):
+            raise ValueError("nn.exponent_bounds must be a mapping or false")
+        self.exponent_bounds = {}
+        if self.scaling_mode is None or self.scaling_mode == "none":
+            return
+        names = ("alpha",) if self.scaling_mode == "xalpha" else ("alpha", "beta")
+        for name in names:
+            parameter = getattr(self, name)
+            parameter.requires_grad_(bool(cfg.get("train_exponents", True)))
+            if bounds is False:
+                continue
+            default = (0.1, 1.1) if name == "alpha" else (1.7, 3.5)
+            interval = bounds.get(name, default)
+            if not isinstance(interval, (list, tuple)) or len(interval) != 2:
+                raise ValueError(f"nn.exponent_bounds.{name} must contain two endpoints")
+            lo, hi = map(float, interval)
+            if not (math.isfinite(lo) and math.isfinite(hi) and lo < hi):
+                raise ValueError(f"Invalid nn.exponent_bounds.{name}: {interval}")
+            initial = float(parameter.detach())
+            if not bool(torch.isfinite(parameter).all()) or bool(
+                ((parameter.detach() < lo) | (parameter.detach() > hi)).any()
+            ):
+                raise ValueError(
+                    f"Initial {name}={initial} is outside [{lo}, {hi}]; "
+                    "set nn.exponent_bounds: false for an out-of-range scan"
+                )
+            self.exponent_bounds[name] = (lo, hi)
+
+    @torch.no_grad()
+    def project_exponents(self) -> None:
+        """Project fitted exponents into their allowed intervals after each step."""
+        for name, (lo, hi) in getattr(self, "exponent_bounds", {}).items():
+            getattr(self, name).clamp_(lo, hi)
+
+
+class MLPFModel(BaseFModel):
     """
     If out_dim=2:
       out[:,0] = f_mean(x)
@@ -180,7 +222,7 @@ class StackedLinear(nn.Module):
         )
 
 
-class RepulsiveMLPFModel(nn.Module):
+class RepulsiveMLPFModel(BaseFModel):
     """
     T3 MLP ensemble trained in parallel with stacked weights.
 

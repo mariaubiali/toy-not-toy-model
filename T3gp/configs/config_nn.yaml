@@ -1,8 +1,8 @@
 seed: 123
-output_dir: results/nn/chi2_iterated
+output_dir: results/nn/mse_L2
 data:
-  path: data/Dataset/data_208_iterated_extended.npz
-  target: y_pseudo
+  path: data/Dataset/data_208_extended.npz
+  target: y_l2
 
   rescale:
     enabled: true
@@ -27,15 +27,25 @@ nn:
   scaling: true    # true: nn scaling, false or none: no scaling, xalpha: GP scaling
   init_alpha: 1.0
   init_beta: 3.0
+  train_exponents: true
+  exponent_bounds:
+    alpha: [0.1, 1.1]
+    beta: [1.7, 3.5]
+  # Fixed scans: train_exponents: false
+  # Scans outside these ranges: exponent_bounds: false
 
   ensemble:
     enabled: true
-    n_members: 100
+    n_members: 1
     seed_offset: 1000        # member i uses seed = seed + seed_offset + i
     save_member_preds: false # if true saves each member curve  
+  cross_validation:
+    enabled: true
+    val_fraction: 0.2
+    seed: 2000
 
 loss:
-  name: chi2                 # mse | weighted_mse | chi_het | chi2 | mse_het
+  name: mse               # mse | weighted_mse | chi_het | chi2 | mse_het
   jitter: 1.0e-10             # added to C before Cholesky
   lambda_sr: 0.0          # set 0.0 to disable sum-rule penalty
 

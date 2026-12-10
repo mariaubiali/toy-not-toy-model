@@ -24,8 +24,9 @@ def load_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     # Only experimental cov matrix
     # C = np.asarray(d["c_yy"], float) * scaling_cov
 
-    # use C_t0 for loss function
-    C = np.asarray(d["c_t0_yy"], float)
+    # Preserve the existing t0 default; new runs can explicitly select C_exp.
+    covariance_key = cfg.get("covariance_key", "c_t0_yy")
+    C = np.asarray(d[covariance_key], float)
 
     if target not in d:
         raise KeyError(f"target={target} not in npz keys: {list(d.keys())}")

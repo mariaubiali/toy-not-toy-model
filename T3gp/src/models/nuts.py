@@ -177,6 +177,7 @@ def sample_hyperparams_nuts(dataset: Dict[str, Any], cfg: Dict[str, Any]):
                     sigma2_,
                     delta=delta,
                     x_floor=x_floor,
+                    x_phys=xgrid_phys_t,
                 )
 
             elif kname == "rbf":

@@ -146,17 +146,22 @@ def Kxx_gibbs_pytensor(
     amp: str = "legacy",
     beta: pt.TensorVariable | None = None,
     x_floor: float = 1e-12,
+    x_phys: pt.TensorVariable | None = None,
 ):
     """
     Free-standing PyTensor Kxx builder:
-    K(x_i, x_j) for xgrid_t = (Ngrid,).
+    xgrid_t contains kernel coordinates (physical x or log x).
+    Supply x_phys when using transformed coordinates: the length-scale
+    profile l0 * (x_phys + delta) is defined in physical x.
     """
     X = xgrid_t.reshape((-1, 1))
     x = X[:, 0][:, None]
     y = X[:, 0][None, :]
 
-    ell_x = pt.maximum(l0 * (x + delta), 1e-12)
-    ell_y = pt.maximum(l0 * (y + delta), 1e-12)
+    physical = xgrid_t if x_phys is None else x_phys
+    physical = physical.reshape((-1,))
+    ell_x = pt.maximum(l0 * (physical[:, None] + delta), 1e-12)
+    ell_y = pt.maximum(l0 * (physical[None, :] + delta), 1e-12)
 
     denom = ell_x**2 + ell_y**2
     diff2 = (x - y) ** 2
@@ -168,8 +173,8 @@ def Kxx_gibbs_pytensor(
     if amp == "none":
         return K0
 
-    x_safe = pt.maximum(x, x_floor)
-    y_safe = pt.maximum(y, x_floor)
+    x_safe = pt.maximum(physical[:, None], x_floor)
+    y_safe = pt.maximum(physical[None, :], x_floor)
 
     if amp == "legacy":
         # original GP paper behaviour
@@ -202,16 +207,24 @@ def Kxy_gibbs_numpy(
     amp: str = "legacy",
     beta: float | None = None,
     x_floor: float = 1e-12,
+    x_phys: np.ndarray | None = None,
+    y_phys: np.ndarray | None = None,
 ) -> np.ndarray:
     """
     Fast NumPy Gibbs kernel matrix K(X, Y).
-    X: (N,1), Y: (M,1)
+    X: (N,1), Y: (M,1), in kernel coordinates.
+    Supply physical x/y arrays for the length-scale profile when X/Y
+    contain transformed coordinates.
     """
     x = X[:, 0][:, None]
     y = Y[:, 0][None, :]
 
-    ell_x = np.maximum(l0 * (x + delta), 1e-12)
-    ell_y = np.maximum(l0 * (y + delta), 1e-12)
+    physical_x = X[:, 0] if x_phys is None else np.asarray(x_phys).reshape(-1)
+    physical_y = Y[:, 0] if y_phys is None else np.asarray(y_phys).reshape(-1)
+    if physical_x.size != X.shape[0] or physical_y.size != Y.shape[0]:
+        raise ValueError("Physical grids must match the kernel-coordinate grids.")
+    ell_x = np.maximum(l0 * (physical_x[:, None] + delta), 1e-12)
+    ell_y = np.maximum(l0 * (physical_y[None, :] + delta), 1e-12)
 
     denom = ell_x**2 + ell_y**2
     d2 = (x - y) ** 2
@@ -224,8 +237,8 @@ def Kxy_gibbs_numpy(
     if amp == "none":
         return K0
 
-    x_safe = np.maximum(x, x_floor)
-    y_safe = np.maximum(y, x_floor)
+    x_safe = np.maximum(physical_x[:, None], x_floor)
+    y_safe = np.maximum(physical_y[None, :], x_floor)
 
     if amp == "legacy":
         # original GP paper behaviour

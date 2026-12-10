@@ -283,6 +283,8 @@ def train_repulsive_nn_forward(ds: Dict[str, Any], cfg: Dict[str, Any]) -> Dict[
         init=init,
     ).to(device=device, dtype=dtype)
 
+    model.configure_exponents(nncfg)
+
     opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
 
     loss_hist = []
@@ -365,6 +367,7 @@ def train_repulsive_nn_forward(ds: Dict[str, Any], cfg: Dict[str, Any]) -> Dict[
 
         loss.backward()
         opt.step()
+        model.project_exponents()
 
         model.eval()
         with torch.no_grad():

@@ -58,7 +58,7 @@ def _use_l2_cross_validation(ds: Dict[str, Any], cfg: Dict[str, Any]) -> bool:
     return (
         target == "y_l2"
         and y_loaded.ndim == 2
-        and loss_name == "chi2"
+        and loss_name in {"chi2", "mse", "mse_het"}
     )
 
 
@@ -156,37 +156,7 @@ def train_nn_forward(ds: Dict[str, Any], cfg: Dict[str, Any]) -> Dict[str, Any]:
         transforms=transforms,
     ).to(device=device, dtype=dtype)
 
-    # ------------------------------------------------------------
-    # Optional L2 chi2 scan mode:
-    # Freeze endpoint-scaling exponents alpha and beta.
-    #
-    # This keeps alpha=nn.init_alpha and beta=nn.init_beta fixed during
-    # training, which is useful when scanning fixed alpha/beta values for
-    # L2 chi2 fits.
-    #
-    # Comment out this block if alpha and beta should again be learned
-    # as ordinary hyperparameters/fit parameters in future runs.
-    # ------------------------------------------------------------
-    if loss_name == "chi2":
-        print("Freezing alpha and beta")
-
-        # alpha is now stored directly, so negative values are allowed.
-        if hasattr(model, "alpha"):
-            model.alpha.requires_grad_(False)
-
-        # fallback for old model versions
-        if hasattr(model, "logalpha"):
-            model.logalpha.requires_grad_(False)
-
-        # beta is still stored logarithmically to keep beta positive.
-        if hasattr(model, "logbeta"):
-            model.logbeta.requires_grad_(False)
-
-        print(
-            f"[L2 chi2 scan] fixed alpha={init_alpha:.6f}, "
-            f"fixed beta={init_beta:.6f}"
-        )
-
+    model.configure_exponents(nncfg)
 
     # ----------------------------
     # Proper train/val split over DATA points (rows of W)
@@ -301,6 +271,7 @@ def train_nn_forward(ds: Dict[str, Any], cfg: Dict[str, Any]) -> Dict[str, Any]:
         loss = loss_fn(y_pred_tr, extra)
         loss.backward()
         opt.step()
+        model.project_exponents()
 
         # -------- val step --------
         # val uses L_val (cached once in nn_train)
@@ -376,11 +347,10 @@ def train_nn_forward(ds: Dict[str, Any], cfg: Dict[str, Any]) -> Dict[str, Any]:
                 epochs_without_improvement = 0
             else:
                 epochs_without_improvement += 1
-
-            # if epochs_without_improvement >= patience:
-            #     stopped_early = True
-            #     stopped_epoch = ep
-            #     break
+            if epochs_without_improvement >= patience:
+                stopped_early = True
+                stopped_epoch = ep
+                break
 
         if (ep + 1) % log_every == 0:
             loss_hist.append(float(loss.detach().cpu().item()))

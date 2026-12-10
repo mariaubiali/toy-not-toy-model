@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import torch
 import torch.nn.functional as F
+import numpy as np
 
 # Helper function to check the functions from config
 
@@ -64,7 +65,7 @@ def log_x_gp(x, transforms=None):
     if transforms is None:
         return x
 
-    if transforms.get("Logx", False):
+    if is_enabled(transforms, "Logx"):
         x_clip = 1e-12
         x = np.clip(x, x_clip, 1.0 - x_clip)
         return np.log(x)

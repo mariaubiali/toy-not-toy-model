@@ -342,8 +342,9 @@ print("y theory shape: ", y_theory.shape)
 # y_test, load different FK table to change basis to F3
 
 # L1 data
-rng = np.random.default_rng(seed=451)  # previously used seed
+# rng = np.random.default_rng(seed=451)  # previously used seed
 # rng = np.random.default_rng(seed=357) # best seed
+rng = np.random.default_rng(seed=790) # seed study: 451, 357, 110, 545, 790
 noise = rng.multivariate_normal(mean=np.zeros(len(y_theory)), cov=c_yy)
 
 y_pseudo = y_theory + noise
@@ -383,7 +384,7 @@ print("y_l2 shape: ", y_l2.shape)
 theoryid = str(theoryid)
 
 np.savez(
-    f"Dataset/data_{theoryid}.npz",
+    f"Dataset/data_{theoryid}_seed790.npz",
     q2_vals=q2_vals,
     y_vals=y_vals,
     y_pseudo=y_pseudo,

@@ -13,6 +13,7 @@ def load_hera(path):
         "W_channel",
         "sigma_data",
         "sigma_theory_full",
+        "sigma_level1",
         "xgrid",
         "q0",
         "c_exp",
@@ -300,10 +301,13 @@ def main():
     # summarize_array("x_model_data", x_model_data)
     # summarize_array("y_model_channel", y_t3_model)
 
-    # y_hera_ref = y_theory_full
-    y_hera_ref = y_L1
+    # Previous comparison with real HERA measurements (kept for reference):
+    # y_hera_ref = y_L1
+    # residual_base = y_data - y_hera_ref
 
-    residual_base = y_data - y_hera_ref
+    # Closure comparison: HERA L1 pseudo-data against the L0 prediction.
+    y_hera_ref = y_theory_full
+    residual_base = y_L1 - y_hera_ref
 
     y_channel_true = None
 
@@ -317,7 +321,9 @@ def main():
         y_t3_hera = W @ x_true
 
         y_hera_mod = y_hera_ref - y_t3_hera + y_t3_model
-        residual = y_data - y_hera_mod
+        # Previous comparison with real HERA measurements:
+        # residual = y_data - y_hera_mod
+        residual = y_L1 - y_hera_mod
 
     else:
         print("[warning] no x_true found in benchmark file; using channel-replacement fallback.")
@@ -367,7 +373,9 @@ def main():
         x_model_data=x_model_data,
         y_model_channel=y_t3_model,
         y_data=y_data,
+        y_L1=y_L1,
         y_theory_full=y_theory_full,
+        y_hera_ref=y_hera_ref,
         residual_base=residual_base,
         residual=residual,
         chi2=np.array([chi2], dtype=float),

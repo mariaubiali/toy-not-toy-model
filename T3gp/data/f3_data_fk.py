@@ -302,7 +302,7 @@ def main():
     sigma_theory_full = df["sigma_theory_full"].to_numpy(dtype=float)
     sigma_reco = reconstruct_full_from_fk(fk, args.pdfset)
 
-    rng = np.random.default_rng(seed=451)
+    rng = np.random.default_rng(seed=777) #451 default, test 357 as best from BCDMS
     noise = rng.multivariate_normal(mean=np.zeros(len(sigma_theory_full)),cov=c_exp)
     sigma_em_level1 = sigma_theory_full + noise
 
@@ -377,7 +377,7 @@ def main():
 
     # use this for training data generation
     np.savez(
-        f"Dataset/hera_data_nc_ep.npz",
+        f"Dataset/hera_data_nc_em_seed777.npz",
         dataset=np.array([args.dataset]),
         q2_vals=df["q2"].to_numpy(dtype=float),
         y_vals=df["y"].to_numpy(dtype=float),
@@ -391,7 +391,7 @@ def main():
         Yminus=df["Yminus"].to_numpy(dtype=float),
         x_data=df["x"].to_numpy(dtype=float),
     )
-    print("SAVED Dataset/hera_data_nc_ep.npz")
+    print("SAVED Dataset/hera_data_nc_em_seed777.npz")
 
 
 
